@@ -528,6 +528,52 @@ const loadProjects = async () => {
 
 };
 
+// 프로젝트 로딩 버튼 이벤트
+const testLoadProjects = (testType) => {
+
+    // 테스트용 로딩 상태 및 오류 처리
+    if(testType === "loading") {
+        // 기존 화면 초기화
+    
+        projectsGrid.innerHTML = "";
+    
+        retryButton.hidden = true;
+    
+        // 로딩 상태
+    
+        projectStatus.hidden = false;
+    
+        projectStatus.className = "project-status";
+    
+        projectStatus.textContent =
+            "프로젝트를 불러오는 중입니다...";
+    } else if(testType === "error") {
+        // 강제로 오류 발생
+        console.error(
+            "GitHub 프로젝트 로딩 오류: 강제로 오류를 발생시켰습니다."
+        );
+
+        // 에러 상태 UI
+
+        projectStatus.hidden = false;
+
+        projectStatus.className =
+            "project-status error";
+
+        projectStatus.textContent =
+            "프로젝트를 불러올 수 없습니다. 강제로 오류를 발생시켰습니다.";
+
+        // 재시도 버튼 표시
+
+        retryButton.hidden = false;
+    } else if(testType === "empty") {
+        // 빈 상태 처리
+        renderProjects([]);
+    }
+
+
+}
+
 // 재시도 버튼
 
 retryButton.addEventListener("click", () => {
