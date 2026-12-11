@@ -571,6 +571,8 @@ const testLoadProjects = (testType) => {
         renderProjects([]);
     }
 
+    retryButton.hidden = false;
+
 
 }
 
