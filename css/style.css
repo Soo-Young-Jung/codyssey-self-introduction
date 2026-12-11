@@ -1,0 +1,940 @@
+
+/* ========================================
+   1. CSS 변수 및 기본 설정
+======================================== */
+
+:root {
+    --color-primary: #6366f1;
+    --color-primary-hover: #4f46e5;
+
+    --color-bg: #f8fafc;
+    --color-surface: #ffffff;
+    --color-text: #1e293b;
+    --color-text-muted: #64748b;
+    --color-border: #e2e8f0;
+
+    --color-header: rgba(255, 255, 255, 0.9);
+
+    --font-main: "Pretendard", "Noto Sans KR", sans-serif;
+
+    --container-width: 1100px;
+
+    --space-section: 100px;
+    --space-card: 24px;
+
+    --radius-small: 8px;
+    --radius-medium: 16px;
+    --radius-large: 24px;
+
+    --shadow-card:
+        0 10px 30px rgba(15, 23, 42, 0.06);
+
+    --transition: 0.3s ease;
+}
+
+/* 다크 모드 변수 */
+
+[data-theme="dark"] {
+    --color-primary: #818cf8;
+    --color-primary-hover: #6366f1;
+
+    --color-bg: #0f172a;
+    --color-surface: #1e293b;
+    --color-text: #f1f5f9;
+    --color-text-muted: #94a3b8;
+    --color-border: #334155;
+
+    --color-header: rgba(15, 23, 42, 0.9);
+
+    --shadow-card:
+        0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* 기본 초기화 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+
+    line-height: 1.7;
+    font-size: 16px;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+body,
+button,
+input,
+textarea {
+    font-family: var(--font-main);
+}
+
+button,
+input,
+textarea {
+    font-size: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+section {
+    scroll-margin-top: 80px;
+}
+
+.container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+.section {
+    padding: var(--space-section) 0;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.section-description {
+    text-align: center;
+    color: var(--color-text-muted);
+    margin-bottom: 50px;
+}
+
+/* ========================================
+   2. Header / Navigation
+======================================== */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    z-index: 1000;
+
+    background-color: var(--color-header);
+
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid transparent;
+
+    transition:
+        background-color var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.header.scrolled {
+    border-bottom-color: var(--color-border);
+    box-shadow: var(--shadow-card);
+}
+
+.navbar {
+    min-height: 75px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+.logo span {
+    color: var(--color-primary);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-menu a {
+    color: var(--color-text-muted);
+    font-weight: 600;
+
+    transition: color var(--transition);
+}
+
+.nav-menu a:hover {
+    color: var(--color-primary);
+}
+
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 5px;
+
+    width: 40px;
+    height: 40px;
+
+    background: transparent;
+    border: none;
+
+    order: 3;
+}
+
+.menu-toggle span {
+    width: 24px;
+    height: 2px;
+
+    background-color: var(--color-text);
+
+    transition: transform var(--transition);
+}
+
+.menu-toggle.active span:first-child {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    transition: transform var(--transition);
+}
+
+.theme-toggle:hover {
+    transform: rotate(15deg);
+}
+
+/* 모바일 메뉴 */
+
+.nav-menu {
+    position: absolute;
+
+    top: 75px;
+    left: 0;
+
+    width: 100%;
+
+    display: none;
+    flex-direction: column;
+
+    gap: 0;
+
+    background-color: var(--color-surface);
+
+    border-bottom: 1px solid var(--color-border);
+
+    box-shadow: var(--shadow-card);
+}
+
+.nav-menu.active {
+    display: flex;
+}
+
+.nav-menu li {
+    width: 100%;
+    text-align: center;
+}
+
+.nav-menu a {
+    display: block;
+    padding: 15px;
+}
+
+/* ========================================
+   3. Hero Section
+======================================== */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    padding-top: 120px;
+    padding-bottom: 80px;
+
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(99, 102, 241, 0.12),
+            transparent 35%
+        );
+}
+
+.hero-content {
+    text-align: center;
+}
+
+.hero-subtitle {
+    color: var(--color-primary);
+    font-weight: 700;
+
+    font-size: 1.2rem;
+
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+
+    font-weight: 800;
+    line-height: 1.25;
+
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--color-primary);
+}
+
+.hero h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    max-width: 650px;
+
+    margin: 0 auto 35px;
+
+    color: var(--color-text-muted);
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* ========================================
+   4. Button
+======================================== */
+
+.btn {
+    display: inline-flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 13px 28px;
+
+    border-radius: var(--radius-small);
+
+    font-weight: 700;
+
+    border: 1px solid transparent;
+
+    transition:
+        transform var(--transition),
+        background-color var(--transition),
+        color var(--transition),
+        box-shadow var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    box-shadow: var(--shadow-card);
+}
+
+.btn-secondary {
+    background-color: var(--color-surface);
+
+    border-color: var(--color-border);
+
+    color: var(--color-text);
+}
+
+.btn-secondary:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+/* ========================================
+   5. About Section
+======================================== */
+
+.about-content {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 40px;
+}
+
+.about-image {
+    width: 220px;
+    height: 220px;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    border-radius: 50%;
+
+    background-color: var(--color-surface);
+
+    border: 5px solid var(--color-primary);
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.about-text h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--color-text-muted);
+    margin-bottom: 15px;
+}
+
+/* ========================================
+   6. Skills Section
+======================================== */
+
+.skills {
+    background-color: var(--color-surface);
+}
+
+.skills-grid {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: var(--space-card);
+}
+
+.skill-card {
+    padding: 30px;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-medium);
+
+    background-color: var(--color-bg);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+
+    border-color: var(--color-primary);
+
+    box-shadow: var(--shadow-card);
+}
+
+.skill-card h3 {
+    color: var(--color-primary);
+
+    font-size: 1.3rem;
+
+    margin-bottom: 12px;
+}
+
+.skill-card p {
+    color: var(--color-text-muted);
+}
+
+/* ========================================
+   7. Projects Section
+======================================== */
+
+.projects-grid {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: var(--space-card);
+
+    margin-bottom: 35px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px;
+
+    border-radius: var(--radius-medium);
+
+    border: 1px solid var(--color-border);
+
+    background-color: var(--color-surface);
+
+    box-shadow: var(--shadow-card);
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+
+    border-color: var(--color-primary);
+
+    box-shadow:
+        0 15px 35px rgba(99, 102, 241, 0.12);
+}
+
+.project-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    color: var(--color-text-muted);
+    margin-bottom: 20px;
+
+    overflow-wrap: anywhere;
+}
+
+.project-language {
+    display: inline-block;
+
+    align-self: flex-start;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    background-color: var(--color-primary);
+
+    color: #ffffff;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    margin-bottom: 15px;
+}
+
+.project-meta {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.project-link {
+    display: inline-block;
+
+    margin-top: auto;
+    padding-top: 20px;
+
+    color: var(--color-primary);
+
+    font-weight: 700;
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+.project-status {
+    text-align: center;
+
+    color: var(--color-text-muted);
+
+    padding: 35px 15px;
+}
+
+.project-status.error {
+    color: #ef4444;
+}
+
+.retry-button {
+    display: flex;
+
+    margin: 0 auto 25px;
+}
+
+.retry-button[hidden] {
+    display: none;
+}
+
+.github-link {
+    display: flex;
+    width: fit-content;
+
+    margin: 0 auto;
+}
+
+/* ========================================
+   8. Contact Section
+======================================== */
+
+.contact {
+    background-color: var(--color-surface);
+}
+
+.contact-form {
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    padding: 35px;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-large);
+
+    background-color: var(--color-bg);
+
+    box-shadow: var(--shadow-card);
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+
+    font-weight: 700;
+
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-small);
+
+    background-color: var(--color-surface);
+
+    color: var(--color-text);
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--color-primary);
+
+    box-shadow:
+        0 0 0 3px rgba(99, 102, 241, 0.1);
+
+    outline: none;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.form-group input.invalid,
+.form-group textarea.invalid {
+    border-color: #ef4444;
+}
+
+.error-message {
+    min-height: 24px;
+
+    margin-top: 5px;
+
+    color: #ef4444;
+
+    font-size: 0.9rem;
+}
+
+.form-status {
+    margin-top: 20px;
+
+    font-weight: 600;
+
+    text-align: center;
+}
+
+.form-status.success {
+    color: #16a34a;
+}
+
+.form-status.error {
+    color: #ef4444;
+}
+
+/* ========================================
+   9. Footer
+======================================== */
+
+.footer {
+    padding: 35px 0;
+
+    background-color: var(--color-bg);
+
+    border-top: 1px solid var(--color-border);
+}
+
+.footer .container {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 15px;
+
+    text-align: center;
+}
+
+.footer p {
+    color: var(--color-text-muted);
+}
+
+.social-links a {
+    color: var(--color-primary);
+
+    font-weight: 700;
+}
+
+.social-links a:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   10. Scroll Top Button
+======================================== */
+
+.scroll-top {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    width: 50px;
+    height: 50px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background-color: var(--color-primary);
+
+    color: #ffffff;
+
+    font-size: 1.5rem;
+
+    box-shadow: var(--shadow-card);
+
+    z-index: 900;
+
+    transition:
+        transform var(--transition),
+        background-color var(--transition);
+}
+
+.scroll-top:hover {
+    transform: translateY(-5px);
+
+    background-color: var(--color-primary-hover);
+}
+
+.scroll-top[hidden] {
+    display: none;
+}
+
+/* ========================================
+   11. Scroll Animation
+======================================== */
+
+.fade-in {
+    opacity: 0;
+
+    transform: translateY(30px);
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+/* ========================================
+   12. Tablet : 768px 이상
+======================================== */
+
+@media (min-width: 768px) {
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .nav-menu {
+        position: static;
+
+        width: auto;
+
+        display: flex;
+        flex-direction: row;
+
+        gap: 25px;
+
+        background: transparent;
+
+        border: none;
+        box-shadow: none;
+    }
+
+    .nav-menu li {
+        width: auto;
+    }
+
+    .nav-menu a {
+        padding: 10px 0;
+    }
+
+    .about-content {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .about-image {
+        width: 280px;
+        height: 280px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer .container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+/* ========================================
+   13. Desktop : 1024px 이상
+======================================== */
+
+@media (min-width: 1024px) {
+
+    .hero-content {
+        text-align: left;
+    }
+
+    .hero-description {
+        margin-left: 0;
+    }
+
+    .hero-buttons {
+        justify-content: flex-start;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ========================================
+   14. 사용자 모션 최소화 설정
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}
