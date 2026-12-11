@@ -138,6 +138,7 @@ section {
 .section-description {
     text-align: center;
     color: var(--color-text-muted);
+    margin-bottom: 50px;
 }
 
 /* ========================================
@@ -612,8 +613,6 @@ section {
     color: var(--color-text-muted);
 
     padding: 10px 15px;
-    
-    margin-bottom: 50px;
 }
 
 .project-status {
