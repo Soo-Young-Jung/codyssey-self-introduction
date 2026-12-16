@@ -226,17 +226,29 @@
                 </p>
 
                 <div class="project-test-buttons">
-                    <a href="javascript:testLoadProjects('loading')" class="btn btn-secondary">
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-test-state="loading"
+                    >
                         로딩화면 테스트
-                    </a>
-    
-                    <a href="javascript:testLoadProjects('error')" class="btn btn-secondary">
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-test-state="error"
+                    >
                         에러 테스트
-                    </a>
-    
-                    <a href="javascript:testLoadProjects('empty')" class="btn btn-secondary">
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-test-state="empty"
+                    >
                         빈 상태 테스트
-                    </a>
+                    </button>
                 </div>
 
 
